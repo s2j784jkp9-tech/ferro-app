@@ -1,0 +1,90 @@
+{
+  "expo": {
+    "name": "Ferro",
+    "slug": "fitness-app",
+    "scheme": "fitness",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#141415",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.ferroplate.app",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSSupportsLiveActivities": true
+      },
+      "icon": {
+        "light": "./assets/icon-light.png",
+        "dark": "./assets/icon-dark.png",
+        "tinted": "./assets/icon-tinted.png"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "sounds": [
+            "./assets/rest-over.wav"
+          ]
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Take photos of meals to estimate their calories.",
+          "photosPermission": "Choose photos of meals to estimate their calories."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Scan food barcodes."
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Hear you describe a meal when you tap Speak.",
+          "speechRecognitionPermission": "Turn what you say about a meal into words you can check."
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Read your shifts to plan training around them."
+        }
+      ],
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "Show your swims, runs, walks, sleep, heart readings and weight, and plan your training around them.",
+          "NSHealthUpdateUsageDescription": "This app only reads from Apple Health. It does not add or change anything.",
+          "background": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 160,
+          "backgroundColor": "#141415"
+        }
+      ],
+      "@bacons/apple-targets"
+    ],
+    "icon": "./assets/icon-light.png",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      }
+    }
+  }
+}
